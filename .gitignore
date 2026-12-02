@@ -1,0 +1,44 @@
+# ==========================================
+# MomSon's - Security & Sensitive Files Ignore
+# ==========================================
+
+# Environment & Secret Files
+.env
+.env.*
+*.env
+!.env.example
+
+# API Keys, Passwords, Tokens & Certificates
+*secret*
+*secrets*
+*credential*
+*credentials*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.token
+auth.json
+secrets.json
+secrets.js
+config.local.*
+local.settings.json
+
+# Cloudflare / Wrangler Local Cache & Temp
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Node / Build Artifacts
+node_modules/
+dist/
+build/
+
+# OS & Editor Personal Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
