@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাডমিন প্যানেল | MomSon's (মমসন্স)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ADMIN LOGIN OVERLAY -->
+  <div class="login-wrapper" id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h2>MomSon's অ্যাডমিন</h2>
+        <p>দয়া করে আপনার অ্যাডমিন পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminUsername">ইউজারনেম</label>
+          <input type="text" id="adminUsername" value="admin" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">পাসওয়ার্ড</label>
+          <input type="password" id="adminPassword" value="admin123" required>
+        </div>
+        <p class="login-hint"><i class="fa-solid fa-circle-info"></i> ডিফল্ট ইউজার: <code>admin</code> | পাসওয়ার্ড: <code>admin123</code></p>
+        <button type="submit" class="btn-login">লগইন করুন</button>
+      </form>
+      <div style="margin-top: 1rem; text-align: center;">
+        <a href="index.html" class="back-to-store-link"><i class="fa-solid fa-arrow-left"></i> স্টোরে ফিরে যান</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN APP CONTAINER -->
+  <div class="admin-app" id="adminApp" style="display: none;">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="sidebar-title">
+          <span>Mom<strong>Son's</strong></span>
+          <small>অ্যাডমিন প্যানেল</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="nav-tab active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-line"></i> ড্যাশবোর্ড
+        </button>
+        <button class="nav-tab" data-tab="orders">
+          <i class="fa-solid fa-boxes-stacked"></i> অর্ডারসমূহ <span class="badge-count" id="pendingOrdersBadge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="products">
+          <i class="fa-solid fa-baby"></i> পণ্য ব্যবস্থাপনা
+        </button>
+        <button class="nav-tab" data-tab="settings">
+          <i class="fa-solid fa-sliders"></i> পেমেন্ট ও ডেলিভারি
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-action-btn" target="_blank">
+          <i class="fa-solid fa-store"></i> লাইভ স্টোর দেখুন
+        </a>
+        <button class="sidebar-action-btn logout-btn" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> লগআউট
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      <!-- TOP NAV -->
+      <header class="admin-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+          <h2 id="pageTitle">ড্যাশবোর্ড ওভারভিউ</h2>
+        </div>
+        <div class="header-right">
+          <div class="admin-user-badge">
+            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="user-info">
+              <strong>Admin User</strong>
+              <small>মম সন্স ম্যানেজার</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content-area">
+        <!-- ================= TAB 1: DASHBOARD OVERVIEW ================= -->
+        <section class="tab-pane active" id="tab-dashboard">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon revenue"><i class="fa-solid fa-bangladeshi-taka-sign"></i></div>
+              <div class="metric-info">
+                <small>মোট বিক্রি (বিক্রিত পণ্য)</small>
+                <h3 id="statTotalRevenue">৳ ০</h3>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon orders"><i class="fa-solid fa-bag-shopping"></i></div>
+              <div class="metric-info">
+                <small>সর্বমোট অর্ডার</small>
+                <h3 id="statTotalOrders">০</h3>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon pending"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div class="metric-info">
+                <small>পেন্ডিং অর্ডার</small>
+                <h3 id="statPendingOrders">০</h3>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon products"><i class="fa-solid fa-boxes-packing"></i></div>
+              <div class="metric-info">
+                <small>মোট লাইভ প্রোডাক্ট</small>
+                <h3 id="statTotalProducts">০</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Section -->
+          <div class="panel-card" style="margin-top: 2rem;">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-bolt"></i> সাম্প্রতিক অর্ডারসমূহ</h3>
+              <button class="btn-sm" onclick="switchTab('orders')">সবগুলো দেখুন</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>অর্ডার আইডি</th>
+                    <th>গ্রাহকের নাম ও ফোন</th>
+                    <th>ঠিকানা</th>
+                    <th>টাকার পরিমাণ</th>
+                    <th>পেমেন্ট মেথড</th>
+                    <th>স্ট্যাটাস</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersTbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: ORDERS MANAGEMENT ================= -->
+        <section class="tab-pane" id="tab-orders">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="filter-group">
+                <input type="text" id="orderSearchInput" placeholder="নাম, ফোন বা আইডি দিয়ে খুঁজুন..." class="search-input">
+                <select id="orderStatusFilter" class="filter-select">
+                  <option value="all">সকল স্ট্যাটাস</option>
+                  <option value="পেন্ডিং">পেন্ডিং</option>
+                  <option value="কনফার্মড">কনফার্মড</option>
+                  <option value="শিপড">শিপড (ডেলিভারিতে আছে)</option>
+                  <option value="ডেলিভার্ড">ডেলিভার্ড</option>
+                  <option value="বাতিল">বাতিল</option>
+                </select>
+              </div>
+              <button class="btn-sm btn-refresh" id="refreshOrdersBtn">
+                <i class="fa-solid fa-arrows-rotate"></i> রিফ্রেশ
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>অর্ডার আইডি ও তারিখ</th>
+                    <th>গ্রাহক ও মোবাইল</th>
+                    <th>ঠিকানা ও এলাকা</th>
+                    <th>অর্ডারকৃত আইটেম</th>
+                    <th>মোট টাকা</th>
+                    <th>পেমেন্ট</th>
+                    <th>স্ট্যাটাস পরিবর্তন</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="allOrdersTbody">
+                  <!-- Dynamically rendered -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: PRODUCTS MANAGEMENT ================= -->
+        <section class="tab-pane" id="tab-products">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-basket-shopping"></i> ক্যাটালগের পণ্য তালিকা</h3>
+              <button class="btn-primary-admin" id="openAddProductModalBtn">
+                <i class="fa-solid fa-plus"></i> নতুন পণ্য যোগ করুন
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ছবি</th>
+                    <th>পণ্যের নাম</th>
+                    <th>ক্যাটাগরি</th>
+                    <th>মূল্য</th>
+                    <th>পূর্বমূল্য</th>
+                    <th>ট্যাগ / ব্যাজ</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 4: SETTINGS ================= -->
+        <section class="tab-pane" id="tab-settings">
+          <div class="panel-card" style="max-width: 700px;">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-gear"></i> পেমেন্ট গেটওয়ে ও ডেলিভারি কনফিগারেশন</h3>
+            </div>
+            <form id="adminSettingsForm" style="padding: 1.5rem;">
+              <div class="form-group">
+                <label>বিকাশ মার্চেন্ট/পার্সোনাল নম্বর</label>
+                <input type="text" id="settingBkashNumber" value="+8801936743699" required>
+              </div>
+              <div class="form-group">
+                <label>নগদ মার্চেন্ট/পার্সোনাল নম্বর</label>
+                <input type="text" id="settingNagadNumber" value="+8801936743699" required>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>ডেলিভারি চার্জ (ঢাকা সিটিতে)</label>
+                  <input type="number" id="settingDeliveryInside" value="60" required>
+                </div>
+                <div class="form-group">
+                  <label>ডেলিভারি চার্জ (ঢাকার বাইরে)</label>
+                  <input type="number" id="settingDeliveryOutside" value="120" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>ফ্রি ডেলিভারির ন্যূনতম কেনাকাটা (টাকায়)</label>
+                <input type="number" id="settingFreeDeliveryThreshold" value="1500" required>
+              </div>
+              <button type="submit" class="btn-primary-admin">সংরক্ষণ করুন</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="productModalTitle">নতুন পণ্য যোগ করুন</h3>
+        <button class="modal-close" id="closeProductModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="editProductId">
+        <div class="form-group">
+          <label>পণ্যের পূর্ণ নাম *</label>
+          <input type="text" id="prodName" required placeholder="উদাঃ অ্যান্টি-কোলিক সিলিকন বেবি ফিডার">
+        </div>
+        <div class="form-group">
+          <label>ইংরেজি নাম</label>
+          <input type="text" id="prodEnglishName" placeholder="উদাঃ Anti-Colic Silicone Feeding Bottle">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>ক্যাটাগরি *</label>
+            <select id="prodCategory" required>
+              <option value="pregnant-mother">গর্ভবতী মায়ের পুষ্টি</option>
+              <option value="baby-food">বেবি ফুড (০-২ বছর)</option>
+              <option value="feeders-accessories" selected>ফিডার ও এক্সেসরিজ</option>
+              <option value="early-learning">শিক্ষা উপকরণ (০-২ বছর)</option>
+              <option value="supplements">ভিটামিন ও সাপ্লিমেন্ট</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ব্যাজ / অফার ট্যাগ</label>
+            <input type="text" id="prodBadge" placeholder="উদাঃ সেরা বিক্রিত / ১০% ছাড়">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>মূল্য (টাকা) *</label>
+            <input type="number" id="prodPrice" required placeholder="উদাঃ ৬৫০">
+          </div>
+          <div class="form-group">
+            <label>পূর্বমূল্য (টাকা)</label>
+            <input type="number" id="prodOldPrice" placeholder="উদাঃ ৭৮০">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ছবির লিংক (Image URL) *</label>
+          <input type="url" id="prodImage" required placeholder="https://images.unsplash.com/...">
+        </div>
+        <div class="form-group">
+          <label>বিশেষ গুণাগুণ ট্যাগ</label>
+          <input type="text" id="prodFeatureTag" placeholder="উদাঃ BPA ফ্রি ও মেডিকেল সিলিকন">
+        </div>
+        <div class="form-group">
+          <label>বিস্তারিত বিবরণ *</label>
+          <textarea id="prodDescription" rows="3" required placeholder="পণ্যের উপকারিতা ও ব্যবহারের নিয়ম লিখুন..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelProductBtn">বাতিল</button>
+          <button type="submit" class="btn-primary-admin" id="saveProductBtn">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MomSon's | মা ও শিশুর পুষ্টিকর খাদ্য, ফিডার ও শিক্ষা উপকরণ</title>
+  <meta name="description" content="MomSon's - গর্ভবতী মা এবং ০ থেকে ২ বছরের শিশুদের পুষ্টিকর খাবার, উন্নতমানের ফিডার, হেলথ সাপ্লিমেন্ট ও প্রারম্ভিক শিক্ষা উপকরণের বিশ্বস্ত প্রতিষ্ঠান।">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement">
+    <div class="container top-bar-content">
+      <div class="announcement-text">
+        <i class="fa-solid fa-truck-fast"></i> সমগ্র বাংলাদেশে দ্রুত ক্যাশ অন ডেলিভারি | ৳১,৫০০ টাকার অর্ডারে ফ্রি ডেলিভারি!
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+8801936743699"><i class="fa-solid fa-phone"></i> ২৪/৭ হেল্পলাইন: +8801936743699</a>
+        <span class="divider">|</span>
+        <a href="https://wa.me/8801936743699" target="_blank"><i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ</a>
+        <span class="divider">|</span>
+        <a href="https://www.facebook.com/profile.php?id=61592983028260" target="_blank"><i class="fa-brands fa-facebook"></i> ফেসবুক পেজ</a>
+        <span class="divider">|</span>
+        <a href="admin.html" class="admin-top-link"><i class="fa-solid fa-user-shield"></i> অ্যাডমিন প্যানেল</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header" id="navbar">
+    <div class="container nav-container">
+      <!-- Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Mom<span class="highlight">Son's</span></span>
+          <span class="logo-subtitle">মা ও শিশুর পুষ্টি ও যত্ন</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="ফিডার, বেবি ফুড, মায়ের খাবার, শিক্ষা উপকরণ খুঁজুন...">
+        <button class="search-btn" id="searchBtn">খুঁজুন</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <a href="#nutrition-tips" class="nav-action-link" title="পুষ্টি টিপস">
+          <i class="fa-solid fa-book-medical"></i>
+          <span class="action-label">পুষ্টি গাইড</span>
+        </a>
+
+        <!-- Cart Button -->
+        <button class="cart-trigger-btn" id="openCartBtn" aria-label="শপিং কার্ট">
+          <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <div class="cart-label-wrap">
+            <span class="cart-sublabel">কার্ট</span>
+            <span class="cart-amount" id="cartHeaderTotal">৳ ০</span>
+          </div>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="মেনু খুলুন">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Nav Bar (Desktop & Mobile) -->
+    <nav class="category-nav" id="categoryNav">
+      <div class="container nav-links-wrap">
+        <ul class="nav-menu">
+          <li><a href="#" class="nav-link active" data-category="all"><i class="fa-solid fa-border-all"></i> সকল পণ্য</a></li>
+          <li><a href="#products-section" class="nav-link" data-category="pregnant-mother"><i class="fa-solid fa-person-breastfeeding"></i> গর্ভবতী মায়ের পুষ্টি</a></li>
+          <li><a href="#products-section" class="nav-link" data-category="baby-food"><i class="fa-solid fa-bowl-food"></i> বেবি ফুড (০-২ বছর)</a></li>
+          <li><a href="#products-section" class="nav-link" data-category="feeders-accessories"><i class="fa-solid fa-baby"></i> ফিডার ও এক্সেসরিজ</a></li>
+          <li><a href="#products-section" class="nav-link" data-category="early-learning"><i class="fa-solid fa-shapes"></i> শিক্ষা উপকরণ (০-২ বছর)</a></li>
+          <li><a href="#products-section" class="nav-link" data-category="supplements"><i class="fa-solid fa-prescription-bottle-medical"></i> গ্রোথ সাপ্লিমেন্ট</a></li>
+          <li><a href="#why-choose-us" class="nav-link"><i class="fa-solid fa-shield-halved"></i> কেন আমরা?</a></li>
+          <li><a href="#reviews-section" class="nav-link"><i class="fa-solid fa-star"></i> রিভিউ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-tag">
+          <i class="fa-solid fa-award"></i> ১০০% নিরাপদ, ভেরিফায়েড ও বিশ্বস্ত
+        </span>
+        <h1 class="hero-title">
+          গর্ভবতী মা ও নবজাতক শিশুর <br>
+          <span class="gradient-text">সঠিক পুষ্টি ও প্রারম্ভিক বিকাশ</span>
+        </h1>
+        <p class="hero-desc">
+          MomSon's দিচ্ছে গর্ভাবস্থার পুষ্টিকর সুপারফুড, উন্নতমানের অ্যান্টি-কোলিক ফিডার, খাঁটি বেবি ফুড এবং ০ থেকে ২ বছরের শিশুদের মানসিক বিকাশের উপযোগী আকর্ষণীয় শিক্ষা উপকরণ।
+        </p>
+        <div class="hero-buttons">
+          <a href="#products-section" class="btn btn-primary">
+            <i class="fa-solid fa-cart-shopping"></i> প্রডাক্ট দেখুন
+          </a>
+          <a href="https://wa.me/8801936743699" target="_blank" class="btn btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> সরাসরি অর্ডার করুন
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="hero-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>BPA ফ্রি ও মেডিকেলি সেফ</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-seedling"></i>
+            <span>অর্গানিক ও ন্যাচারাল ফুড</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <span>হাতে পেয়ে টাকা পরিশোধ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <div class="hero-image-container">
+          <img src="https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=800&q=80" 
+               alt="মম সন্স - মা ও শিশুর যত্ন" class="hero-img"
+               onerror="this.src='https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80'">
+          
+          <div class="floating-badge badge-top">
+            <div class="badge-icon"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <strong>১০,০০০+ মায়েদের পছন্দ</strong>
+              <small>বিশ্বস্ত প্রিমিয়াম কোয়ালিটি</small>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom">
+            <div class="badge-icon star-icon"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <strong>৪.৯ / ৫.০ রেটিং</strong>
+              <small>১,৫০০+ ভেরিফায়েড রিভিউ</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Highlight Cards -->
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="sub-heading">ক্যাটাগরি সমূহ</span>
+        <h2 class="main-heading">আপনার প্রয়োজন অনুযায়ী পণ্য বেছে নিন</h2>
+        <p class="section-desc">গর্ভাবস্থা থেকে শুরু করে ২ বছর বয়স পর্যন্ত মা ও শিশুর প্রতিটি ধাপের সুরক্ষায়</p>
+      </div>
+
+      <div class="category-cards-grid">
+        <!-- Card 1 -->
+        <div class="category-card" onclick="filterByCat('pregnant-mother')">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1536591375315-1b836814d68a?auto=format&fit=crop&w=500&q=80" alt="গর্ভবতী মায়ের পুষ্টি">
+          </div>
+          <div class="cat-info">
+            <h3>গর্ভবতী মায়ের পুষ্টি</h3>
+            <p>প্রিমিয়াম নাটস, সিডস, হেলথ মিল্ক ও সুপারফুড মিক্স</p>
+            <span class="cat-btn">পণ্য দেখুন <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="category-card" onclick="filterByCat('feeders-accessories')">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=500&q=80" alt="ফিডার ও এক্সেসরিজ">
+          </div>
+          <div class="cat-info">
+            <h3>ফিডার ও এক্সেসরিজ</h3>
+            <p>অ্যান্টি-কোলিক ফিডার, সিলিকন চামচ ও ফ্রুট নিবলার</p>
+            <span class="cat-btn">পণ্য দেখুন <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="category-card" onclick="filterByCat('baby-food')">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=500&q=80" alt="বেবি ফুড (০-২ বছর)">
+          </div>
+          <div class="cat-info">
+            <h3>বেবি ফুড (০-২ বছর)</h3>
+            <p>অর্গানিক ওটস, নরম সিরিয়াল পিউরি ও হেলদি খিচুড়ি</p>
+            <span class="cat-btn">পণ্য দেখুন <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="category-card" onclick="filterByCat('early-learning')">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=80" alt="শিক্ষা উপকরণ (০-২ বছর)">
+          </div>
+          <div class="cat-info">
+            <h3>শিক্ষা উপকরণ (০-২ বছর)</h3>
+            <p>সফট ক্লথ বুক, ফ্ল্যাশকার্ড ও মন্টেসরি কাঠের খেলনা</p>
+            <span class="cat-btn">পণ্য দেখুন <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="category-card" onclick="filterByCat('supplements')">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80" alt="ভিটামিন ও সাপ্লিমেন্ট">
+          </div>
+          <div class="cat-info">
+            <h3>ভিটামিন ও সাপ্লিমেন্ট</h3>
+            <p>ক্যালসিয়াম, ভিটামিন-ডি৩ ও কোল্ড-প্রেসড বেবি অয়েল</p>
+            <span class="cat-btn">পণ্য দেখুন <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="section products-section" id="products-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="sub-heading">আমাদের সেরা কালেকশন</span>
+          <h2 class="main-heading">জনপ্রিয় ও প্রয়োজনীয় খাদ্য ও প্রোডাক্টসমূহ</h2>
+        </div>
+        
+        <!-- Filter Pills -->
+        <div class="filter-pills">
+          <button class="pill-btn active" data-filter="all">সবগুলো</button>
+          <button class="pill-btn" data-filter="pregnant-mother">গর্ভবতী মা</button>
+          <button class="pill-btn" data-filter="baby-food">বেবি ফুড</button>
+          <button class="pill-btn" data-filter="feeders-accessories">ফিডার ও কেয়ার</button>
+          <button class="pill-btn" data-filter="early-learning">শিক্ষা উপকরণ</button>
+          <button class="pill-btn" data-filter="supplements">সাপ্লিমেন্ট</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Nutrition & Care Guide Section -->
+  <section class="section nutrition-tips" id="nutrition-tips">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="sub-heading">বিশেষজ্ঞ পরামর্শ</span>
+        <h2 class="main-heading">মা ও শিশুর পুষ্টি নির্দেশিকা</h2>
+        <p class="section-desc">গর্ভাবস্থা ও শিশুর প্রারম্ভিক শারীরিক ও মানসিক বিকাশে যে বিষয়গুলো জানা জরুরি</p>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-apple-whole"></i></div>
+          <h3>গর্ভকালীন পুষ্টিকর খাবার</h3>
+          <p>ফলিক এসিড, আয়রন, ক্যালসিয়াম ও ওমেগা-৩ সমৃদ্ধ খাবার মায়ের রক্তের হিমোগ্লোবিন বাড়ায় ও গর্ভস্থ শিশুর স্নায়ুবিকাশে মুখ্য ভূমিকা রাখে। নিয়মিত ড্রাই ফ্রুটস ও সিডস মিক্স খাওয়া অত্যন্ত উপকারি।</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-baby-carriage"></i></div>
+          <h3>সঠিক ফিডার নির্বাচন</h3>
+          <p>নবজাতক শিশুদের জন্য সর্বদা অ্যান্টি-কোলিক ভেন্টযুক্ত সিলিকন ফিডার ব্যবহার করুন। এতে পেটে গ্যাস, পেট ফাঁপা বা বাচ্চার বমির সমস্যা উল্লেখযোগ্যভাবে কমে যায়।</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-bowl-rice"></i></div>
+          <h3>৬ মাস পরবর্তী বাড়তি খাবার</h3>
+          <p>৬ মাস পূর্ণ হলে বুকের দুধের পাশাপাশি শিশুকে ঘরে তৈরি অর্গানিক নরম চাল ও ডালের খিচুড়ি, ফ্রুট পিউরি বা সেদ্ধ শাকসবজির নরম মণ্ড দেওয়া শুরু করুন। কোনো চিনি বা লবণ যোগ করবেন না।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section why-choose-us" id="why-choose-us">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="sub-heading">আমাদের বিশেষত্ব</span>
+        <h2 class="main-heading">কেন হাজারো মা ভরসা রাখেন মম সন্সে?</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-shield-virus"></i></div>
+          <h4>১০০% ফুড গ্রেড ও BPA মুক্ত</h4>
+          <p>আমাদের প্রতিটি ফিডার ও তৈজসপত্র বিশ্বমানের মেডিকেল গ্রেড সিলিকন দিয়ে তৈরি এবং সম্পূর্ণ রাসায়নিক ক্ষতিকর প্রভাবমুক্ত।</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h4>বিশুদ্ধ অর্গানিক পুষ্টি</h4>
+          <p>মা ও শিশুর জন্য পুষ্টিকর বাদাম, ড্রাই ফ্রুটস ও বেবি ফুডে কোনো প্রিজারভেটিভ বা কৃত্রিম রঙ ব্যবহার করা হয় না।</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+          <h4>সারা দেশে হোম ডেলিভারি</h4>
+          <p>ঢাকা সিটিতে ২৪ থেকে ৪৮ ঘণ্টা এবং ঢাকার বাইরে ৩ থেকে ৪ কার্যদিবসের মধ্যে পণ্য আপনার দরজায় পৌঁছে দেওয়া হয়।</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <h4>সহজ রিটার্ন পলিসি</h4>
+          <p>পণ্য পছন্দ না হলে বা প্যাকেজিং ত্রুটিপূর্ণ থাকলে তাৎক্ষণিক ডেলিভারিম্যানের সামনে চেক করে পরিবর্তনের সুবিধা।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section reviews-section" id="reviews-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="sub-heading">গ্রাহকদের অভিজ্ঞতা</span>
+        <h2 class="main-heading">সন্তান ও পরিবারের মুখে তৃপ্তির হাসি</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"আমার বাচ্চার জন্য মম সন্স থেকে অ্যান্টি-কোলিক ফিডার ও ফ্রুট নিবলার নিয়েছিলাম। কোয়ালিটি অত্যন্ত প্রিমিয়াম, বাচ্চা কোনো গ্যাস ছাড়াই আরাম করে দুধ খেতে পারছে। ধন্যবাদ মম সন্স!"</p>
+          <div class="reviewer">
+            <div class="rev-avatar">না</div>
+            <div>
+              <strong>নাজমা আক্তার</strong>
+              <small>মিরপুর, ঢাকা (৮ মাসের শিশুর মা)</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"গর্ভাবস্থায় পুষ্টিকর খাবারের জন্য মম সন্সের স্পেশাল নাটস মিক্স ও ওটস নিয়েছিলাম। বাদামগুলো খুব ক্রিস্পি ও ফ্রেশ ছিল। ডেলিভারিও খুব দ্রুত পেয়েছি।"</p>
+          <div class="reviewer">
+            <div class="rev-avatar">সা</div>
+            <div>
+              <strong>সাবরিনা আহমেদ</strong>
+              <small>উত্তরা, ঢাকা (গর্ভবতী মা)</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"আমার ১ বছরের ছেলের জন্য অর্গানিক বেবি সিরিয়াল আর মাল্টিভিটামিন ড্রপ নিয়মিত নিচ্ছি। আলহামদুলিল্লাহ ওর রুচি এবং ওজন আগের চেয়ে বেশ ভালো।"</p>
+          <div class="reviewer">
+            <div class="rev-avatar">ফা</div>
+            <div>
+              <strong>ফাতেমা তুজ জোহরা</strong>
+              <small>চট্টগ্রাম সদর (১ বছরের শিশুর মা)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container cta-container">
+      <div class="cta-text">
+        <h2>সন্তানের সুস্থ ভবিষ্যৎ আর মায়ের পুষ্টিতে MomSon's সর্বদা পাশে</h2>
+        <p>যেকোনো প্রশ্ন, পণ্য পরামর্শ বা সরাসরি অর্ডারের জন্য আমাদের কাস্টমার কেয়ারে নক দিন।</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/8801936743699" target="_blank" class="btn btn-whatsapp-large">
+          <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে সরাসরি কথা বলুন
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>Mom<strong>Son's</strong></span>
+        </div>
+        <p class="footer-desc">
+          MomSon's - গর্ভবতী মা ও ০ থেকে ২ বছরের শিশুর জন্য পুষ্টিকর খাদ্য, উন্নত ফিডার, হাইজিন সামগ্রী এবং প্রারম্ভিক শিক্ষা উপকরণের একটি আদর্শ ও বিশ্বস্ত প্রতিষ্ঠান।
+        </p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61592983028260" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://wa.me/8801936743699" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="mailto:triplem.999r@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>ক্যাটাগরি</h4>
+        <ul class="footer-links">
+          <li><a href="#products-section" onclick="filterByCat('pregnant-mother')">গর্ভবতী মায়ের পুষ্টি</a></li>
+          <li><a href="#products-section" onclick="filterByCat('baby-food')">০-২ বছরের বেবি ফুড</a></li>
+          <li><a href="#products-section" onclick="filterByCat('feeders-accessories')">ফিডার ও বেবি কেয়ার</a></li>
+          <li><a href="#products-section" onclick="filterByCat('early-learning')">শিক্ষা উপকরণ (০-২ বছর)</a></li>
+          <li><a href="#products-section" onclick="filterByCat('supplements')">ভিটামিন ও সাপ্লিমেন্ট</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>গ্রাহক সেবা</h4>
+        <ul class="footer-links">
+          <li><a href="#why-choose-us">ডেলিভারি পলিসি</a></li>
+          <li><a href="#why-choose-us">রিটার্ন ও রিফান্ড পলিসি</a></li>
+          <li><a href="#nutrition-tips">পুষ্টি বিষয়ক পরামর্শ</a></li>
+          <li><a href="#reviews-section">কাস্টমার মতামত</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ</h4>
+        <div class="contact-info">
+          <p><i class="fa-solid fa-location-dot"></i> কর্ণফুলী মার্কেট, কাকরাইল মোড়, কাকরাইল</p>
+          <p><i class="fa-solid fa-phone"></i> +৮৮০ ১৯৩৬-৭৪৩৬৯৯</p>
+          <p><i class="fa-solid fa-envelope"></i> triplem.999r@gmail.com</p>
+          <p><i class="fa-solid fa-clock"></i> সকাল ৯:০০ - রাত ১০:০০ (প্রতিদিন)</p>
+        </div>
+        <div class="payment-methods">
+          <span>পেমেন্ট মাধ্যম:</span>
+          <div class="payment-icons">
+            <span class="pay-tag bKash">বিকাশ</span>
+            <span class="pay-tag nagad">নগদ</span>
+            <span class="pay-tag cod">ক্যাশ অন ডেলিভারি</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; ২০২৬ MomSon's. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p>কর্ণফুলী মার্কেট, কাকরাইল মোড়, কাকরাইল | <a href="admin.html" style="color: #94a3b8; text-decoration: underline;"><i class="fa-solid fa-lock"></i> অ্যাডমিন ড্যাশবোর্ড</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer Modal -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>আপনার শপিং ব্যাগ (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="close-drawer-btn" id="closeCartBtn" aria-label="কার্ট বন্ধ করুন">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Bar -->
+    <div class="free-shipping-box">
+      <p id="freeShippingNotice"><i class="fa-solid fa-truck-fast"></i> আর <strong>৳ ১,৫০০</strong> টাকার কেনাকাটায় ফ্রি ডেলিভারি!</p>
+      <div class="shipping-progress">
+        <div class="progress-bar" id="shippingProgressBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div class="cart-drawer-items" id="cartItemsContainer">
+      <!-- Items dynamically populated -->
+    </div>
+
+    <!-- Cart Footer & Checkout Button -->
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>সাবটোটাল</span>
+        <strong id="cartSubtotal">৳ ০</strong>
+      </div>
+      <div class="cart-summary-row delivery-row">
+        <span>ডেলিভারি চার্জ</span>
+        <span id="cartDeliveryCharge">৳ ৬০</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>সর্বমোট</span>
+        <strong id="cartGrandTotal">৳ ৬০</strong>
+      </div>
+      
+      <div class="cart-checkout-actions">
+        <button class="btn btn-primary btn-block" id="proceedCheckoutBtn">
+          <i class="fa-solid fa-circle-check"></i> অর্ডার সম্পন্ন করুন
+        </button>
+        <button class="btn btn-outline btn-block" id="continueShoppingBtn">
+          আরও কেনাকাটা করুন
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="checkout-modal-overlay" id="checkoutModalOverlay">
+    <div class="checkout-modal">
+      <div class="checkout-modal-header">
+        <h3><i class="fa-solid fa-truck-ramp-box"></i> অর্ডার কনফার্ম করুন (ক্যাশ অন ডেলিভারি)</h3>
+        <button class="close-modal-btn" id="closeCheckoutBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="checkout-modal-body">
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="custName">আপনার নাম *</label>
+            <input type="text" id="custName" required placeholder="উদাঃ জান্নাতুল ফেরদৌস">
+          </div>
+          <div class="form-group">
+            <label for="custPhone">মোবাইল নম্বর *</label>
+            <input type="tel" id="custPhone" required placeholder="উদাঃ 017XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label for="custAddress">সম্পূর্ণ ঠিকানা (বাসা নং, রোড, থানা, জেলা) *</label>
+            <textarea id="custAddress" rows="2" required placeholder="আপনার বিস্তারিত ঠিকানা লিখুন"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="custCity">ডেলিভারি এরিয়া *</label>
+            <select id="custCity" required>
+              <option value="inside-dhaka" selected>ঢাকা সিটির ভেতরে (ডেলিভারি চার্জ ৳৬০)</option>
+              <option value="outside-dhaka">ঢাকা সিটির বাইরে (ডেলিভারি চার্জ ৳১২০)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custNotes">বিশেষ কোনো নোট (ঐচ্ছিক)</label>
+            <input type="text" id="custNotes" placeholder="যেমন: বিকেল ৫টার পর ডেলিভারি দেবেন">
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div class="form-group">
+            <label>পেমেন্ট মাধ্যম বেছে নিন *</label>
+            <div class="payment-method-selector">
+              <label class="pay-option selected" id="optCOD">
+                <input type="radio" name="payMethod" value="cod" checked>
+                <div class="pay-option-content">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                  <span>ক্যাশ অন ডেলিভারি</span>
+                </div>
+              </label>
+
+              <label class="pay-option" id="optBkash">
+                <input type="radio" name="payMethod" value="bkash">
+                <div class="pay-option-content">
+                  <span class="pay-mini-badge bkash-badge">বিকাশ</span>
+                  <span>bKash পেমেন্ট</span>
+                </div>
+              </label>
+
+              <label class="pay-option" id="optNagad">
+                <input type="radio" name="payMethod" value="nagad">
+                <div class="pay-option-content">
+                  <span class="pay-mini-badge nagad-badge">নগদ</span>
+                  <span>নগদ পেমেন্ট</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Digital Payment Instruction Box -->
+          <div class="digital-pay-info" id="digitalPayInfo" style="display: none;">
+            <div class="pay-instruction-box">
+              <p id="payInstructionText">
+                <i class="fa-solid fa-mobile-screen-button"></i> 
+                আমাদের বিকাশ/নগদ নম্বর: <strong>+8801936743699</strong> এ Send Money করে নিচে TrxID ও নম্বর দিন।
+              </p>
+              <div class="form-row-2">
+                <div class="form-group-inner">
+                  <label for="trxPhone">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+                  <input type="tel" id="trxPhone" placeholder="উদাঃ 019XXXXXXXX">
+                </div>
+                <div class="form-group-inner">
+                  <label for="trxId">ট্রানজেকশন আইডি (TrxID)</label>
+                  <input type="text" id="trxId" placeholder="উদাঃ 9H8K2L7P">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkout Order Summary -->
+          <div class="order-summary-box">
+            <h4>অর্ডার সারাংশ</h4>
+            <div id="checkoutSummaryItems"></div>
+            <div class="summary-final-total">
+              <span>মোট প্রদেয় টাকা:</span>
+              <span id="checkoutFinalAmount">৳ ০</span>
+            </div>
+          </div>
+
+          <div class="checkout-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="confirmOrderBtn">
+              <i class="fa-solid fa-bag-shopping"></i> অর্ডার চূড়ান্ত করুন
+            </button>
+            <button type="button" class="btn btn-whatsapp btn-block" id="orderViaWhatsAppBtn">
+              <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপে সরাসরি অর্ডার পাঠান
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Product Modal -->
+  <div class="quick-view-overlay" id="quickViewOverlay">
+    <div class="quick-view-modal" id="quickViewContent">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Mobile Bottom Sticky Navigation -->
+  <div class="mobile-bottom-nav">
+    <a href="#" class="mobile-nav-item active">
+      <i class="fa-solid fa-house"></i>
+      <span>হোম</span>
+    </a>
+    <a href="#products-section" class="mobile-nav-item">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>পণ্যসমূহ</span>
+    </a>
+    <button class="mobile-nav-item cart-btn-mobile" id="mobileCartTrigger">
+      <div class="mobile-cart-icon">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="mobile-cart-badge" id="mobileCartBadge">0</span>
+      </div>
+      <span>কার্ট</span>
+    </button>
+    <a href="https://wa.me/8801936743699" target="_blank" class="mobile-nav-item">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>হোয়াটসঅ্যাপ</span>
+    </a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
